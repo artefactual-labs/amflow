@@ -16,7 +16,7 @@ COPY . .
 COPY --from=frontend /src/web/dist ./web/dist
 RUN GOOS=$TARGETOS GOARCH=$TARGETARCH make build
 
-FROM debian:trixie-20261123-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 AS final
+FROM debian:trixie-20261218-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979 AS final
 # Freeze transitive packages as well as the explicitly installed dependencies.
 RUN sed -i \
       -e 's|http://deb.debian.org/debian-security|http://snapshot.debian.org/archive/debian-security/20261124T000000Z|g' \
